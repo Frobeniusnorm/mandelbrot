@@ -1,5 +1,6 @@
-CXXC :=acpp 
-CXXFLAGS := -O3 -fopenmp=libomp
+CXXC :=g++ 
+FREETYPE = $(shell pkg-config --cflags freetype2)
+CXXFLAGS := -O1 -g -std=c++2a -lGL -lGLEW -lglfw $(FREETYPE) -lfreetype -lassimp -fopenmp
 
 CPP_SOURCES := $(wildcard src/*.cpp)
 HPP_SOURCES := $(wildcard src/*.hpp)
@@ -11,7 +12,7 @@ mandelbrot: $(CPP_OBJECTS) | build
 	$(CXXC) $(CXXFLAGS) -o $@ $(CPP_OBJECTS) 
 
 build/%.o: src/%.cpp $(HPP_SOURCES) | build
-	$(CXXC) $(CXXFLAGS) -c -o $@ $<
+	$(CXXC) -c -o $@ $< $(CXXFLAGS)
 
 build:
 	- mkdir build
