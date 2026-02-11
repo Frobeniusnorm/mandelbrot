@@ -112,5 +112,5 @@ bool Display::is_mouse_down(int key) {
 glm::vec2 Display::get_mouse() {
   double xpos, ypos;
   glfwGetCursorPos(window, &xpos, &ypos);
-  return glm::vec2(xpos, ypos) * 2.f - 1.f;
+  return glm::vec2(xpos, ypos);
 }

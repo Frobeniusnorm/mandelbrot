@@ -1,6 +1,6 @@
 CXXC :=g++ 
 FREETYPE = $(shell pkg-config --cflags freetype2)
-CXXFLAGS := -O1 -g -std=c++2a -lGL -lGLEW -lglfw $(FREETYPE) -lfreetype -lassimp -fopenmp
+CXXFLAGS := -O2 -march=native -g -std=c++2a -lGL -lGLEW -lglfw $(FREETYPE) -lfreetype -lassimp -fopenmp
 
 CPP_SOURCES := $(wildcard src/*.cpp)
 HPP_SOURCES := $(wildcard src/*.hpp)
